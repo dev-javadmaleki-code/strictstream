@@ -1,0 +1,84 @@
+{
+  "name": "strictstream",
+  "version": "0.1.0",
+  "description": "Provider-neutral streaming infrastructure that turns fragmented LLM responses (OpenAI, Anthropic, Gemini) into validated, typed partial objects using incremental JSON parsing.",
+  "type": "module",
+  "license": "MIT",
+  "author": "dev-javadmaleki-code",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev-javadmaleki-code/strictstream.git"
+  },
+  "homepage": "https://github.com/dev-javadmaleki-code/strictstream#readme",
+  "bugs": {
+    "url": "https://github.com/dev-javadmaleki-code/strictstream/issues"
+  },
+  "keywords": [
+    "llm",
+    "streaming",
+    "structured-output",
+    "json",
+    "incremental-parsing",
+    "sse",
+    "openai",
+    "anthropic",
+    "gemini",
+    "partial-validation",
+    "zod",
+    "tool-calls",
+    "ai-engineering"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "bench": "node --enable-source-maps benchmarks/run.mjs"
+  },
+  "peerDependencies": {
+    "zod": "^3.24.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.0.0",
+    "fast-check": "^5.0.0",
+    "prettier": "^3.10.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
