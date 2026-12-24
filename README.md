@@ -389,6 +389,34 @@ Summarized here; full notes in [docs/SECURITY.md](docs/SECURITY.md):
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). All changes must keep `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test -- --coverage`, and `npm run build` green.
 
+## LangChain.js adapter (optional)
+
+LangChain streaming responses (`AsyncIterable<AIMessageChunk>` — the shape
+`model.stream()` and LangGraph nodes produce) can feed the strictstream
+pipeline directly, via a subpath export:
+
+```bash
+npm install strictstream @langchain/core   # peer dependency, optional
+```
+
+```ts
+import { createStrictStream } from 'strictstream'
+import { langchainAdapter } from 'strictstream/langchain'
+
+const source = model.stream(prompt) // AIMessageChunk stream
+const events = createStrictStream({
+  adapter: langchainAdapter(source),
+  schema, // partial validation + repair
+})
+```
+
+The adapter maps text deltas to `text-delta` events and `tool_call_chunks`
+to `tool-call-start` / `tool-call-delta` events (preserving indices), so
+incremental JSON parsing, partial validation and the repair pipeline all
+work on LangChain models unchanged. It is **optional**: `@langchain/core`
+is an optional peer dependency — the core package stays dependency-free.
+Tested (5 cases) against the real `@langchain/core` interfaces.
+
 ## References
 
 - OpenAI — Chat streaming API: <https://platform.openai.com/docs/api-reference/chat/streaming>
