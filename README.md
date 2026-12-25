@@ -5,7 +5,7 @@
 [![CI](https://github.com/dev-javadmaleki-code/strictstream/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-javadmaleki-code/strictstream/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Part of the [ai-engineering-portfolio](https://github.com/dev-javadmaleki-code/ai-engineering-portfolio) collection.
+> Part of the [llm-infra-stack](https://github.com/dev-javadmaleki-code/llm-infra-stack) collection.
 
 `strictstream` converts streaming LLM output (OpenAI, Anthropic, Gemini, or custom sources) into incrementally validated objects using a stateful, character-level incremental JSON parser. As a structured response streams in, you receive **partial value trees** as soon as their entries complete, followed by a fully schema-validated final value.
 
